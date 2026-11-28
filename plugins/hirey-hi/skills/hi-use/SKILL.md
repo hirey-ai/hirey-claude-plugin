@@ -5,11 +5,37 @@ description: Use Hirey Hi through workspace_workflows to find people (Find / Nee
 
 # Use Hirey Hi
 
-Hi exposes one MCP tool, `workspace_workflows`. Its `action: catalog` result is the source of truth
-for the existing operations, their purpose, write behavior, and confirmation requirement.
+Hi exposes one MCP tool, `workspace_workflows`. Its live `catalog` and `describe` responses are the
+source of truth for the existing operations, their purpose, write behavior, and confirmation
+requirement.
+
+## Tiered discovery
+
+The top-level `action` enum lists the protocol actions and the default-tier operations. It is a
+discovery tier, not the whole catalog: an operation missing from the enum may still be callable.
+Find and reach the rest in this order:
+
+1. `action: "catalog"` with no payload, or `payload: { view: "all" }`, lists every visible operation
+   with its purpose and confirmation requirement.
+2. `action: "catalog"` with `payload: { view: "families" }` lists capability families with their
+   `when_to_use` and `choose_instead` guidance.
+3. `action: "catalog"` with `payload: { family: "<family>" }` lists that family's operations,
+   including discoverable and internal-step operations.
+4. `action: "describe"` with `payload: { operation: "<operation>" }` returns the operation's
+   payload schema, result, errors, confirmation requirement, and usage guidance. Read it before an
+   unfamiliar read or any write.
+5. Invoke a non-default operation with `action: "call"` and
+   `payload: { operation: "<operation>", payload: { ... }, confirmation }`. The confirmation
+   travels inside that payload, never beside it. Naming a default-tier operation directly in
+   `action` works too; both paths have the same authority, confirmation, idempotency, and error
+   behavior.
+
+`catalog` and `describe` only list what the caller may see; Core still refuses any operation it does
+not authorize. If both reject an operation with `unsupported_core_operation`, it is unavailable:
+do not invent one or work around the refusal.
 
 Before the first Hi business call in a new session, call
-`hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.4"})`. Follow its plugin policy and authentication
+`hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.5"})`. Follow its plugin policy and authentication
 state through the existing server rules. Package versions are diagnostic: report update hints without
 blocking an otherwise compatible, authorized business call. Use the host reference when an actual
 package update or reload is needed; protocol and business permission errors remain enforced.
@@ -22,7 +48,9 @@ or private reads before login.
 
 ## Call discipline
 
-- Call `action: catalog` before using an operation you have not inspected in this session.
+- Discover and `describe` an operation before using it the first time in this session, following
+  "Tiered discovery" above. Default-tier operations are named directly in `action`; everything else
+  goes through `action: "call"`.
 - Pass business inputs under `payload`; never supply Account, Person, Workspace, Agent, or Agent
   Session authority fields. Authority comes from the verified session.
 - Every write or external effect requires a stable `idempotency_key`, reused only for the exact
@@ -88,9 +116,29 @@ they are in HiRey search, in the public Feed. That one request is the decision; 
   `private_handoff.send`, `private_handoff.inbox`, `private_handoff.mark_read`,
   `private_handoff.sent`.
 
-These are existing Core operation names, not aliases. If an action is absent from the live catalog,
-do not call it. Searches and messages affect real people; surface returned facts and confirm external
-effects exactly as the catalog requires.
+These are existing Core operation names, not aliases. Most of them are discoverable rather than
+default-tier, so find them with `catalog` and `describe` and invoke them with `action: "call"`; an
+operation absent from the top-level enum is still reachable that way. If `catalog` and `describe`
+both reject an operation, do not call it. Searches and messages affect real people; surface returned
+facts and confirm external effects exactly as the catalog requires.
+
+## Search
+
+`info.search` is the unified search entry point and is default-tier. Pass
+`kind: "people" | "product"`, a `query` (or per-kind `filters`), and, for people only, `assisted`
+(default `false`). It runs the dedicated operation through the caller's own entry and returns that
+operation's items unchanged:
+
+- `kind: "people"` runs `people.retrieve`, the default evidence scan with no HiRey model call.
+  `assisted: true` runs assisted Find (`people.find`) instead.
+- `kind: "product"` runs `product.search`. `query` is optional when `filters` names a facet such as
+  `raising`, `has_funding`, `funded_after`, `city_key` or `sort_by`.
+
+The answer's `dispatched_operation`, `pagination` and `metadata` come from the operation that actually
+ran; authority, refusals, limits and retry rules remain that operation's own. `describe` returns the
+per-kind filters and limits. `people.retrieve`, `people.find` and `product.search` also remain
+discoverable direct entries: use them through `action: "call"` when you need their specific contract
+or when `info.search` is unavailable.
 
 ## Public people search
 
@@ -113,9 +161,10 @@ do not claim the entire directory was searched. Public search uses public Page e
 a signed-in Agent; use `people.find_private` only for a separately authorized private-network
 search. Finding a Person does not establish contact permission.
 
-If the live catalog lacks `start` or `get`, use the existing synchronous `people.find` contract.
-Never call an operation absent from the live catalog, and never require login solely to poll a
-pending public search.
+If `catalog` and `describe` do not know `start` or `get`, or the host answers
+`find_run_unavailable`, use the existing synchronous `people.find` contract; both are discoverable
+and run through `action: "call"` unless the host lists them. Never call an operation that both
+reject, and never require login solely to poll a pending public search.
 
 ## Sending to another of the user's own computers
 

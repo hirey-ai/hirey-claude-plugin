@@ -26,7 +26,7 @@ or, inside Claude Code:
 
 Then sign in once with `claude mcp login plugin:hirey-hi:hi` (or `/mcp` in Claude Code) and
 restart Claude Code. Verify `hi_agent_status` and `workspace_workflows` are present, then call
-`hi_agent_status` with `client_plugin_version: "0.3.4"` and `workspace_workflows`
+`hi_agent_status` with `client_plugin_version: "0.3.5"` and `workspace_workflows`
 with `action: catalog`.
 
 The user-facing connection copy plus the shared identity, confirmation, error and recovery rules
@@ -35,7 +35,7 @@ repeat them here.
 
 ## Version
 
-**0.3.4** is the first native release; it replaces the retired REST bundle
+This is version **0.3.5**. The native MCP plugin started at 0.3.4; it replaced the retired REST bundle
 (`host-plugins-claude/`, last 0.2.6). The installer moves that bundle's skills out of
 `~/.claude/skills/` (it never deletes them) and leaves that bundle's local identity file alone.
 

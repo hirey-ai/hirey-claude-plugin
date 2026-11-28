@@ -8,42 +8,42 @@
   "plugin": {
     "name": "hirey-hi",
     "marketplace": "hirey",
-    "version": "0.3.4"
+    "version": "0.3.5"
   },
   "versions": {
-    "sharedSkills": "0.2.14",
+    "sharedSkills": "0.2.16",
     "backendContract": {
       "tool": "workspace_workflows",
       "version": "v1.1"
     },
-    "plugin": "0.3.4",
+    "plugin": "0.3.5",
     "publicLatest": "0.3.4",
     "minimumSupported": "0.2.4",
     "packageState": "candidate"
   },
   "output_root": "agent-packages/claude",
-  "source_content_digest": "sha256:191599963778afb6a8af549e9c643dae6bdd109e5b858a19adf503c4e3f1cf7e",
-  "package_digest": "sha256:2e700d4da95eafd1000ecd586636da3bc75f0f93e50326e9ef008620084b6751",
+  "source_content_digest": "sha256:7bbf49a5840d309e0234a2a5c86c4eb9020754856c1fa0eb127ba933ace26333",
+  "package_digest": "sha256:4c2b91b5f5f901ccebe8940e9aab30e80c52eca88bd1830517da6608cb07a33d",
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
-      "sha256": "d3bd84c043d5da477f1ca23ee2056b7512775bb6bb42e04bb7e528b0134e93e3"
+      "sha256": "01bd083be20602c5553836db9db6f29ad22dddb4efb65ac545119efe644010b3"
     },
     {
       "path": ".mcp.json",
-      "sha256": "b9434feefb5bfc9a9c829ce81c5c27332b0bb00df0ce962c210cc31166c8ed42"
+      "sha256": "73a3f8b50c1f58832f56c28cbb8fe50ca473d0c83bef97ab5d4d4c87cea6b7b9"
     },
     {
       "path": "README.md",
-      "sha256": "fe5f32288a400f79ccc11c5a1378b9e3e839840ad8cd19b0ac18ea5e9b56891c"
+      "sha256": "f774173e7dd76b77a93e8ebbf4e3292a6e8555575565eb8452c40c89f289dc13"
     },
     {
       "path": "skills/agentic-media/SKILL.md",
-      "sha256": "735d83a4d216d76251cc1f4299fea439069a34df63ddbc25631b6b91fd0cc51b"
+      "sha256": "bc779bd89b155044a353589d344fe5eac40090f9b7247c9c7ef5d7034f3d8eb4"
     },
     {
       "path": "skills/agentic-media/references/control-contract.md",
-      "sha256": "bd0746154e066ade738f9dad7b923b4819faa46a20184862312e9c1e5a823259"
+      "sha256": "3ed642205fa59cef07f1b5fba4f06a6d869b933ef2d0bb53b5fbc3aa0f164ce4"
     },
     {
       "path": "skills/agentic-media/scripts/agentic_media_upload.py",
@@ -51,7 +51,7 @@
     },
     {
       "path": "skills/hi-events/SKILL.md",
-      "sha256": "8daf1d1b212e58974d2907240e05163e73407d439b4f1abc5be490296ffb0d62"
+      "sha256": "e14fa567e9beb7e6799bfde38ab5c9be8c898cd87bdd531fa31f691dd0e8ee0a"
     },
     {
       "path": "skills/hi-instance/SKILL.md",
@@ -63,7 +63,7 @@
     },
     {
       "path": "skills/hi-onboard/SKILL.md",
-      "sha256": "e7ae88789baddea80bc61de5491eab170225aa7a245c2ddb059241198d1a1237"
+      "sha256": "9606e61c83b015bdd0ad22ec64d15a0cb24e428e1fe8e1d7e27a62497e860787"
     },
     {
       "path": "skills/hi-onboard/references/common.md",
@@ -71,11 +71,11 @@
     },
     {
       "path": "skills/hi-onboard/references/mcp.json",
-      "sha256": "b9434feefb5bfc9a9c829ce81c5c27332b0bb00df0ce962c210cc31166c8ed42"
+      "sha256": "73a3f8b50c1f58832f56c28cbb8fe50ca473d0c83bef97ab5d4d4c87cea6b7b9"
     },
     {
       "path": "skills/hi-pages/SKILL.md",
-      "sha256": "e1cdf1104f5ace1e08ceee1cfa79547a392d58b8f877767710768912aa3e2ced"
+      "sha256": "669d95df106a9358ed2dd9e09662b74b8ea21c9f16fc141196cdfd4d4806e70c"
     },
     {
       "path": "skills/hi-pages/references/operations.md",
@@ -87,11 +87,11 @@
     },
     {
       "path": "skills/hi-repair/SKILL.md",
-      "sha256": "6e5ca5a8cac3b194963a69261a366e332027fa7fc9b138b59dbfb0f78896f970"
+      "sha256": "d1df892344576968002847368d2f739a241dd2ad97e905fa792b0bd0a3eaa6d0"
     },
     {
       "path": "skills/hi-use/SKILL.md",
-      "sha256": "780dca84e790b649f2c607adf39845a3500cc1f2a4915b719cb00dc32851bbe9"
+      "sha256": "2084f87475d921e8556392b228952963844f4713942f094b496d86f16b87ac78"
     }
   ]
 }

@@ -12,6 +12,16 @@ Read [references/common.md](references/common.md) for the shared identity, confi
 receipt rules that every Hi host must follow. The sections below are the Claude-specific
 install, OAuth, reload and recovery steps.
 
+## Tiered discovery
+
+`workspace_workflows` lists the default-tier operations plus `catalog`, `describe` and `call` in its
+top-level `action` enum. An operation missing from that enum is not unavailable: browse
+`action: "catalog"` with `payload: { view: "families" }`, then
+`payload: { family: "<family>" }`; inspect it with `action: "describe"` and
+`payload: { operation: "<operation>" }`; and invoke it with `action: "call"` and
+`payload: { operation: "<operation>", payload: { ... }, confirmation }`. `catalog` with no payload
+(or `payload: { view: "all" }`) remains the readiness check and lists every visible operation.
+
 ## Connect
 
 1. Make sure the `hirey-hi` plugin is installed and enabled, or add the remote server directly with
@@ -28,7 +38,7 @@ install, OAuth, reload and recovery steps.
    The server advertises OAuth discovery at `https://mcp.hirey.ai/mcp`.
 3. Fully restart Claude so the MCP server and its skills load in the new session.
 4. Verify that `hi_agent_status` and `workspace_workflows` are present.
-5. Call `hi_agent_status` with `client_plugin_version: "0.3.4"`, then call
+5. Call `hi_agent_status` with `client_plugin_version: "0.3.5"`, then call
    `workspace_workflows` with `action: catalog` before continuing.
 
 If OAuth returns an error, report that exact error. Do not fall back to a local MCP process, an npm
@@ -75,7 +85,7 @@ credential may have expired or a manual header may be overriding OAuth. For `inv
 3. Complete the host's OAuth flow again through `/mcp`. Do not read, print, or ask the user to paste
    the old credential.
 4. Fully restart Claude, then call `hi_agent_status` with version
-   `0.3.4`, call `workspace_workflows(action: catalog)`, and retry the original
+   `0.3.5`, call `workspace_workflows(action: catalog)`, and retry the original
    request once.
 
 Do not create an anonymous API key for this recovery. It must not replace or mask an expired

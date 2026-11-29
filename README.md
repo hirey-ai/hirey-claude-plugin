@@ -23,7 +23,7 @@ Then sign in to HiRey once (opens your browser):
 claude mcp login plugin:hirey-hi:hi
 ```
 
-or run `/mcp` inside Claude Code, and restart Claude Code. After that, just talk to Claude:
+or run `/mcp` inside Claude Code. No restart is needed; if the tools are not there yet, run `/reload-plugins` or open a new session. After that, just talk to Claude:
 
 > *"who did I meet this week?"*
 > *"build Pages for the people I met at the conference"*
@@ -70,7 +70,7 @@ install.sh                        # served at https://hi.hirey.ai/v1/install/cla
 
 ## Releases
 
-The plugin reports its version to HiRey (`x-hirey-plugin-version`), so required and recommended updates come back from the server. Update with the install line above, or `claude plugin update hirey-hi@hirey`, then restart Claude Code.
+The plugin reports its version to HiRey (`x-hirey-plugin-version`), so required and recommended updates come back from the server. Update with the install line above, or `claude plugin update hirey-hi@hirey`; the update loads with `/reload-plugins` or in your next session.
 
 ## Sibling distributions
 

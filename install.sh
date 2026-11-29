@@ -105,7 +105,8 @@ done
 echo
 echo "  Next, sign in to HiRey once (opens your browser):"
 echo "      claude mcp login plugin:hirey-hi:hi"
-echo "  or run /mcp inside Claude Code. Then restart Claude Code."
+echo "  or run /mcp inside Claude Code. No restart needed: if the tools are not there yet,"
+echo "  run /reload-plugins or open a new session."
 echo
 echo "  Then ask Claude things like:"
 echo "    \"who did I meet this week?\""

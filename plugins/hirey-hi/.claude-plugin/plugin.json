@@ -1,6 +1,6 @@
 {
   "name": "hirey-hi",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Hirey Hi for Claude — connect Claude to the hosted Hirey Hi MCP endpoint and use Needs, People, messages, introductions, meetings and private memory.",
   "author": {
     "name": "Hirey",

@@ -5,7 +5,7 @@
       "url": "https://mcp.hirey.ai/mcp",
       "headers": {
         "x-hirey-plugin-host": "claude",
-        "x-hirey-plugin-version": "0.3.5"
+        "x-hirey-plugin-version": "0.3.6"
       }
     }
   }

@@ -35,7 +35,7 @@ not authorize. If both reject an operation with `unsupported_core_operation`, it
 do not invent one or work around the refusal.
 
 Before the first Hi business call in a new session, call
-`hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.5"})`. Follow its plugin policy and authentication
+`hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.6"})`. Follow its plugin policy and authentication
 state through the existing server rules. Package versions are diagnostic: report update hints without
 blocking an otherwise compatible, authorized business call. Use the host reference when an actual
 package update or reload is needed; protocol and business permission errors remain enforced.

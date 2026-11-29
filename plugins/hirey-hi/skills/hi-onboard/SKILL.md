@@ -36,9 +36,10 @@ top-level `action` enum. An operation missing from that enum is not unavailable:
    declared server is in [references/mcp.json](references/mcp.json).
 2. Complete OAuth through `/mcp` in Claude, letting the user finish only the browser page.
    The server advertises OAuth discovery at `https://mcp.hirey.ai/mcp`.
-3. Fully restart Claude so the MCP server and its skills load in the new session.
+3. If `hi_agent_status` and `workspace_workflows` are not present yet, run `/reload-plugins`; if they
+   are still missing, start a new Claude session. Never ask the user to quit or restart the app.
 4. Verify that `hi_agent_status` and `workspace_workflows` are present.
-5. Call `hi_agent_status` with `client_plugin_version: "0.3.5"`, then call
+5. Call `hi_agent_status` with `client_plugin_version: "0.3.6"`, then call
    `workspace_workflows` with `action: catalog` before continuing.
 
 If OAuth returns an error, report that exact error. Do not fall back to a local MCP process, an npm
@@ -84,8 +85,9 @@ credential may have expired or a manual header may be overriding OAuth. For `inv
    `Authorization` header or static key override; keep the plugin's declared remote server.
 3. Complete the host's OAuth flow again through `/mcp`. Do not read, print, or ask the user to paste
    the old credential.
-4. Fully restart Claude, then call `hi_agent_status` with version
-   `0.3.5`, call `workspace_workflows(action: catalog)`, and retry the original
+4. The tools reconnect in the same session after `/mcp` sign-in (if they do not, start a new
+   Claude session; never ask the user to restart the app). Then call `hi_agent_status` with version
+   `0.3.6`, call `workspace_workflows(action: catalog)`, and retry the original
    request once.
 
 Do not create an anonymous API key for this recovery. It must not replace or mask an expired
@@ -195,7 +197,7 @@ there. Do not add fake sleeps or unbounded retry loops, and never repeat a busin
 outcome is uncertain: resolve it through the returned receipt or idempotency-key lookup instead. If
 tools are still missing or old after an actual install, update, or configuration change, reload or
 start a new session (because Claude reloads Skills only in a new session) and report the concrete remaining error. Escalate to the
-last supported action, fully restart Claude, only with that evidence, and do not repeat
+last supported action, start a new Claude Code session, only with that evidence, and do not repeat
 reinstall/restart cycles.
 
 A valid pending Agent may continue with the existing anonymous operations `people.find`,

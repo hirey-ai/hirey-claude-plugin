@@ -10,7 +10,7 @@ or asks to continue an Agentic Media work.
 This version covers only the first four product steps: receive, prepare, preview, and publish/share on
 HiRey. Social-platform OAuth and posting are a later phase and must not be offered as available.
 
-Start with `hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.5"})`, then discover the live contract through `workspace_workflows`:
+Start with `hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.6"})`, then discover the live contract through `workspace_workflows`:
 `action: "catalog"` with `payload: { view: "families" }`, then
 `payload: { family: "<family>" }` (or no payload for every visible operation). Read
 [references/control-contract.md](references/control-contract.md) before moving bytes.

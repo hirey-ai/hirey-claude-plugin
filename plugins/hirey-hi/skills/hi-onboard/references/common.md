@@ -131,7 +131,7 @@ there. Do not add fake sleeps or unbounded retry loops, and never repeat a busin
 outcome is uncertain: resolve it through the returned receipt or idempotency-key lookup instead. If
 tools are still missing or old after an actual install, update, or configuration change, reload or
 start a new session (because Claude reloads Skills only in a new session) and report the concrete remaining error. Escalate to the
-last supported action, fully restart Claude, only with that evidence, and do not repeat
+last supported action, start a new Claude Code session, only with that evidence, and do not repeat
 reinstall/restart cycles.
 
 A valid pending Agent may continue with the existing anonymous operations `people.find`,

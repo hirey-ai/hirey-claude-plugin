@@ -25,7 +25,7 @@
 set -euo pipefail
 umask 077
 
-VERSION="0.3.6"
+VERSION="0.3.8"
 MARKETPLACE_SOURCE="${MARKETPLACE_SOURCE:-hirey-ai/hirey-claude-plugin}"
 MARKETPLACE_NAME="hirey"
 PLUGIN="hirey-hi@$MARKETPLACE_NAME"

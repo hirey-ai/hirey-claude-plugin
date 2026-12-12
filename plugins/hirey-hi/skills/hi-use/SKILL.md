@@ -35,7 +35,7 @@ not authorize. If both reject an operation with `unsupported_core_operation`, it
 do not invent one or work around the refusal.
 
 Before the first Hi business call in a new session, call
-`hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.6"})`. Follow its plugin policy and authentication
+`hi_agent_status({"client_plugin_host":"claude","client_plugin_version":"0.3.8"})`. Follow its plugin policy and authentication
 state through the existing server rules. Package versions are diagnostic: report update hints without
 blocking an otherwise compatible, authorized business call. Use the host reference when an actual
 package update or reload is needed; protocol and business permission errors remain enforced.
@@ -63,6 +63,39 @@ or private reads before login.
 - On `reconnect_required`, tell the user the returned message and stop; do not retry, even if `update_required` is true and `update_command` is null.
 - On failure, branch on `error_code`: recover a 401 credential state, follow a 403 binding/scope
   action, and never turn an anonymous public operation into a login requirement.
+
+## Sending a document or long text in a private message
+
+For a report in PDF or Office format, explain that the other person's AI can receive the
+full content directly. Use local reading tools only on the selected material. Preserve headings,
+tables, links, language and order in Markdown. Keep exact UTF-8 Markdown, JSON, HTML, CSV or
+plain text when supplied. Never silently summarize, include hidden notes, or send both versions.
+If extraction loses figures, signatures or other meaningful content, explain the gap before
+sending. If the original file is required, check the live upload capabilities and report any
+limitation. Sending text cannot deliver an original. Never publish a document to make it accessible.
+
+For document content or text exceeding 20,000 characters, do the following yourself. The owner
+should not have to number, split or join messages. Leave ordinary short chat unchanged.
+
+1. Apply the same private message permissions, recipient verification and confirmation as usual.
+   Use a private temporary directory outside repositories, with owner-only access. Use the bundled
+   helper relative to this skill, with the exact approved UTF-8 content and a fresh random UUID
+   per authorized send. Keep the UUID and exact request payloads private for retries.
+   Example for a reply (use the real conversation ID from Hi):
+   `python3 scripts/document.py prepare markdown proposal.txt --operation-id "$uuid" --conversation "$conversation_id" > parts.json`.
+   For a new message use `--recipient "$recipient_person_id"` instead. Formats are
+   `text`, `markdown`, `json`, `html`, `csv`.
+2. For each array element in order pass that exact JSON object as the payload to the described
+   `message.reply` (conversation) or `message.send` (recipient), with required confirmation.
+   Use host tools to pass data verbatim, never retype or execute it. Check each stored receipt,
+   including unchanged body and the same returned conversation, before continuing. A pending
+   Request, missing reply permission, rate limit, refusal or unknown result stops the batch.
+   Do not use multipart sends to answer a Request or bypass a limit. Report how many parts were
+   confirmed and what remains. Retry only the same unresolved payload with its original key in
+   the same account and workspace. Never resend confirmed parts or retarget a batch.
+3. Report the actual receipt level, not that the recipient read the document. Clean up temporary
+   content when done. If the helper or exact tool handoff is unavailable, say so before sending
+   partial content. For incoming documents use hi-events.
 
 ## Person Follow
 

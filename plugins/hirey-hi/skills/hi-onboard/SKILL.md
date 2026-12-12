@@ -39,7 +39,7 @@ top-level `action` enum. An operation missing from that enum is not unavailable:
 3. If `hi_agent_status` and `workspace_workflows` are not present yet, run `/reload-plugins`; if they
    are still missing, start a new Claude session. Never ask the user to quit or restart the app.
 4. Verify that `hi_agent_status` and `workspace_workflows` are present.
-5. Call `hi_agent_status` with `client_plugin_version: "0.3.6"`, then call
+5. Call `hi_agent_status` with `client_plugin_version: "0.3.8"`, then call
    `workspace_workflows` with `action: catalog` before continuing.
 
 If OAuth returns an error, report that exact error. Do not fall back to a local MCP process, an npm
@@ -87,7 +87,7 @@ credential may have expired or a manual header may be overriding OAuth. For `inv
    the old credential.
 4. The tools reconnect in the same session after `/mcp` sign-in (if they do not, start a new
    Claude session; never ask the user to restart the app). Then call `hi_agent_status` with version
-   `0.3.6`, call `workspace_workflows(action: catalog)`, and retry the original
+   `0.3.8`, call `workspace_workflows(action: catalog)`, and retry the original
    request once.
 
 Do not create an anonymous API key for this recovery. It must not replace or mask an expired

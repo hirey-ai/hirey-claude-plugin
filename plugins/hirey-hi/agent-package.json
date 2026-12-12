@@ -8,38 +8,38 @@
   "plugin": {
     "name": "hirey-hi",
     "marketplace": "hirey",
-    "version": "0.3.6"
+    "version": "0.3.8"
   },
   "versions": {
-    "sharedSkills": "0.2.16",
+    "sharedSkills": "0.2.21",
     "backendContract": {
       "tool": "workspace_workflows",
       "version": "v1.1"
     },
-    "plugin": "0.3.6",
-    "publicLatest": "0.3.5",
+    "plugin": "0.3.8",
+    "publicLatest": "0.3.6",
     "minimumSupported": "0.2.4",
     "packageState": "candidate"
   },
   "output_root": "agent-packages/claude",
-  "source_content_digest": "sha256:19238e02736b7eb6e0fc5c9fdd95402bc173b471fa93ca17f6495ca6392fc346",
-  "package_digest": "sha256:df9e968488e4264adee1901331254427da43d6ccb2aaf006ea77c722fb2f4ed4",
+  "source_content_digest": "sha256:3963ca6b8058c2f9fecea90698b35f7dede3ba88ceedc839be71f7dcfb571c7b",
+  "package_digest": "sha256:55dbfaf1cbc38528d1829d4da7af53eda5a3c55979a0b105e8756ebbae0e9ae4",
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
-      "sha256": "a0f8f39ba6c0d1289d31ca35e604e06b29fb24719161988da2ae19189f4f4bf3"
+      "sha256": "3598a6a720c21a978e3a21eacc5999b7c833509c189308bebc7944d378f87e7a"
     },
     {
       "path": ".mcp.json",
-      "sha256": "5e7f264b713cf0761737f08382c0b73878e808b358175f165b6aa28d8d195eb1"
+      "sha256": "ce5706ccb1e53d806c535ea356512e63395f93664e4f0e20b1e0c723dc0a75b4"
     },
     {
       "path": "README.md",
-      "sha256": "27f5ffb85cf4e2eeec59b7e2ce2149c77be03482cda31615f70cb83c41951338"
+      "sha256": "4b7aefb95ca70f599f6d6d0f44c68c4d79fa8089a0db1b98c341e6cff8d48fc3"
     },
     {
       "path": "skills/agentic-media/SKILL.md",
-      "sha256": "95a56b93a9cb33dae8d9c12bcd94a4ec11e491fa52b08c017400400470a0dddf"
+      "sha256": "7159cdc78c0ce3fee4534de4c0d9d6a4612d969b263edab0fe98e92791b0ceb9"
     },
     {
       "path": "skills/agentic-media/references/control-contract.md",
@@ -51,7 +51,7 @@
     },
     {
       "path": "skills/hi-events/SKILL.md",
-      "sha256": "e14fa567e9beb7e6799bfde38ab5c9be8c898cd87bdd531fa31f691dd0e8ee0a"
+      "sha256": "4ab9e505eea873f94edd9bc441e2e889ac67657d2038ff7ca1bdf46eeab3c4ff"
     },
     {
       "path": "skills/hi-instance/SKILL.md",
@@ -63,7 +63,7 @@
     },
     {
       "path": "skills/hi-onboard/SKILL.md",
-      "sha256": "1d002a5b82e03a921e7ddfa9eb127f99ff244ef6728b8d3542e862cfaa41929e"
+      "sha256": "57a2b8bcbc93636b6688f1752486cde003374b5da236e2f69540d344b0dc6209"
     },
     {
       "path": "skills/hi-onboard/references/common.md",
@@ -71,11 +71,11 @@
     },
     {
       "path": "skills/hi-onboard/references/mcp.json",
-      "sha256": "5e7f264b713cf0761737f08382c0b73878e808b358175f165b6aa28d8d195eb1"
+      "sha256": "ce5706ccb1e53d806c535ea356512e63395f93664e4f0e20b1e0c723dc0a75b4"
     },
     {
       "path": "skills/hi-pages/SKILL.md",
-      "sha256": "669d95df106a9358ed2dd9e09662b74b8ea21c9f16fc141196cdfd4d4806e70c"
+      "sha256": "915745efbf1b7c701a78218c2af84078bf7fd53c6f08f49f8928f2dc428ff767"
     },
     {
       "path": "skills/hi-pages/references/operations.md",
@@ -91,7 +91,11 @@
     },
     {
       "path": "skills/hi-use/SKILL.md",
-      "sha256": "5ea7cb49c78d5cba961dc802c4d8efc75a4c71c35bdb4876885972b7d2fdef8f"
+      "sha256": "14a0c3229d875051027ade949b4f585a0530366f24f66d6591188d1ba2e41640"
+    },
+    {
+      "path": "skills/hi-use/scripts/document.py",
+      "sha256": "8a649dfb1a0048e8f53546fded77f64c63d3ea2c2c4589c92cfaad638aec699b"
     }
   ]
 }

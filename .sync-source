@@ -3,4 +3,4 @@
 # content. The publish pipeline refuses to republish any prod state that is not
 # a descendant of this commit (forward-only drift guard) — see
 # scripts/lib/publish-common.sh.
-50fcbc09b14bb4f3029b8253f050a1906ac2a429
+d391294c00a93d8c603f334b4b41cb6f24e74429
